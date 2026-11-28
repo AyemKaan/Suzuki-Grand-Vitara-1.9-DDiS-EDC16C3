@@ -24,13 +24,16 @@ This document provides the complete technical analysis, hex map addresses, N75/V
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **`original_suzuki_fabrika.bin`** | 129 HP / 300 Nm | Stock (4800 RPM) | `0xA6A826E2` | `0xD01FE500` | Untouched factory reference binary (factory DPF-off calibration). |
 | **`org.bin`** | 129 HP / 300 Nm | Stock (4800 RPM) | `0xB32F5EFA` | `0xD01FE500` | Earlier stock OBD read. |
-| **`Suzuki_Grand_Vitara_Stage1_Popcorn_EGR_N75_OK.bin`** | ~158 HP / 355 Nm | **4300 RPM Popcorn** | `0x4E1E00B0` | `0xD01FE500` | Mild **Stage 1 + 4300 RPM Hardcut Popcorn** + Full EGR & TVA OFF + N75 Active & Protected. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | Stock (4800 RPM) | `0x2523F208` | `0xD01FE500` | **Stage 1+ (Recommended Daily Limit)** + Full EGR & TVA OFF + N75 Active & Protected. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | Stock (4800 RPM) | `0x23F7F0DC` | `0xD01FE500` | **Stage 1+ + A/C-ON 950 RPM Idle (`0x0C1828`, A/C OFF stays 800 RPM)** + EGR/TVA OFF + N75 Protected. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0x40880999` | `0xD01FE500` | **Stage 1+ + 4300 RPM Hardcut Popcorn** + Full EGR & TVA OFF + N75 Protected. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0x3F5C086D` | `0xD01FE500` | **Stage 1+ + 4300 RPM Popcorn + A/C-ON 950 RPM Idle (`0x0C1828`, A/C OFF 800 RPM)** + EGR/TVA OFF + N75 Protected. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **2750 Launch (`0–5 km/h`) + 4300 Popcorn** | `0x9D1C8E13` | `0xD01FE500` | **Stage 1+ + Speed-Based 2750 RPM Launch Control + 4300 RPM Popcorn** *(requires working VSS speed input to ECU)*. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **2750 Launch (`0–5 km/h`) + 4300 Popcorn** | `0x9BF08CE7` | `0xD01FE500` | **Stage 1+ + Speed-Based 2750 RPM Launch + 4300 RPM Popcorn + A/C 950 RPM** *(requires working VSS speed input to ECU)*. |
+| **`Suzuki_Grand_Vitara_Stage1_Popcorn_EGR_N75_OK.bin`** | ~158 HP / 355 Nm | **4300 RPM Popcorn** | `0xBF7D4492` | `0xD01FE500` | Mild **Stage 1 + 4300 RPM Hardcut Popcorn** (With Clutch Sensor). |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | Stock (4800 RPM) | `0x84682480` | `0xD01FE500` | **Stage 1+ (With Clutch Sensor)** + Full EGR & TVA OFF + N75 Active & Protected. |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | Stock (4800 RPM) | `0x833C2354` | `0xD01FE500` | **Stage 1+ + A/C-ON 950 RPM Idle** (With Clutch Sensor). |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0xA570403C` | `0xD01FE500` | **Stage 1+ + 4300 RPM Hardcut Popcorn** (With Clutch Sensor). |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0xA4443F10` | `0xD01FE500` | **Stage 1+ + 4300 RPM Popcorn + A/C-ON 950 RPM Idle** (With Clutch Sensor). |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | Stock (4800 RPM) | `0x1EB5B420` | `0xD01FE500` | **Stage 1+ Clutchless (`ConvCD` OFF)** — For vehicles without a clutch pedal switch. |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0x3FBDCFDC` | `0xD01FE500` | **Stage 1+ + 4300 RPM Popcorn Clutchless (`ConvCD` OFF)** — No clutch switch required. |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0x3E91CEB0` | `0xD01FE500` | **Stage 1+ + 4300 RPM Popcorn + A/C 950 RPM Clutchless (`ConvCD` OFF)** — No clutch switch required. |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **2750 Launch (`0–5 km/h`) + 4300 Popcorn** | `0x0204C4B6` | `0xD01FE500` | **Stage 1+ + Speed-Based 2750 RPM Launch Control + 4300 RPM Popcorn** *(requires working VSS)*. |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **2750 Launch (`0–5 km/h`) + 4300 Popcorn** | `0x00D8C38A` | `0xD01FE500` | **Stage 1+ + Speed-Based 2750 RPM Launch + 4300 RPM Popcorn + A/C 950 RPM** *(requires working VSS)*. |
 
 ---
 
@@ -52,8 +55,8 @@ This document provides the complete technical analysis, hex map addresses, N75/V
   - Restored `0x0CAAC1..0x0CAAC2` and `0x0CAAF8..0x0CAAFD` to factory **`0x00`**.
   - Disabled fault classes for `P0033 / P0034` (`0x0CB454..0x0CB45F`) and `P0243` (`0x0CB67C`, `0x0CB681`) -> **`0x00`**.
   - Zeroed all turbo-cut `DSM_InhDfp` blocks for `P0033 / P0034` (`0x0CC6BC..0x0CC6C1`, `0x0CC6CA..0x0CC6D0`, `0x0CC6DB..0x0CC6E0`) and `P0243` (`0x0CC9C2..0x0CC9D8`) so minor exhaust/boost leaks never trigger limp-mode turbo shutoff.
-  - Set `PCR_pDvtMax` (`0x0F043A`) = **`+650 mbar`** and `PCR_pDvtMin` (`0x0F043C`) = **`-650 mbar`**; widened the 4 deviation curves (`0x0F0646..0x0F06D7`) floor to **`650 / 750 mbar`**; restored the overwritten 6 bytes at **`0x0F06D8..0x0F06DD` (`1490, 1500, 1800`)** to factory stock.
-  - Restored `0x0EFAD4..0x0EFAF3`, `0x0EFFD4`, `0x0F06FE` to factory **`410` (`5%` min duty)** and `0x0F0712` to factory **`414`**, allowing unrestricted VNT boost bleed at high load/RPM.
+  - Set `PCR_pDvtMax` (`0x0F043A`) = **`+650 mbar`** and `PCR_pDvtMin` (`0x0F043C`) = **`-650 mbar`**; set `PCR_qGvnrOff_CUR` (`0x0F0672..0x0F0683`) = **`1.50 mm³`** (`1.00 mm³` on Clutchless) and `PCR_qGvnrOn_CUR` (`0x0F06C6..0x0F06D7`) = **`2.00 mm³`** (`1.50 mm³` on Clutchless) so the VNT governor never drops boost at light throttle; restored **`0x0F06D8..0x0F06DD` (`1490, 1500, 1800`)** to factory stock.
+  - Restored `0x0EFAD4..0x0EFAF3`, `0x0EFFD4`, `0x0F06FE` to factory **`410` (`5%` min duty)** and `0x0F0712` to factory **`414`**, allowing unrestricted VNT boost bleed at high load/RPM, while enhancing low-RPM VNT pre-control spool (`0x0EFDD6`, `0x0EFECA`, `0x0F00CA`) at `1000–2250 RPM`.
 
 ### 3.3. VNT Base Control Safety
 - **5x Main VNT / N75 Maps (`0x0EA334`, `0x0EA578`, `0x0EA7BC`, `0x0EAA14`, `0x0EB33E`):** 100% factory stock.
@@ -73,7 +76,7 @@ This document provides the complete technical analysis, hex map addresses, N75/V
 | **Open-Loop EGR Map 2** | `0x0C6BF6 .. 0x0C6DF5` | 512 B | `6963` | **`8192` (`0%`)** | 16x16 EGR valve duty map fully closed. |
 | **EGR DTC Classes** | `0x0CB4D7 .. 0x0CB509` | 10 entries | `8 / 9 / 10` | **`0`** | `P0403`, `P0409`, `P0486`, `P0487`, `P2141`, `P2142`, `P2413` disabled. |
 | **EGR Limp Inhibitions** | `0x0CC786 .. 0x0CC80B` | 38 B | `Fid_...` | **`0`** | Torque/turbo restrictions from EGR removed. |
-| **TVA (`P0638`) DTC Classes** | `0x0CB758 .. 0x0CB76C` | 7 entries | `3 / 6 / 12 / 13` | **`0`** | Throttle Valve Actuator (`P0638`) disabled; `P0651` 5V Ref B (`0x0CB740..0x0CB741`) kept active (`0x10 0x10`). |
+| **TVA (`P0638`) & 5V Ref 2** | `0x0CB73E .. 0x0CB76C` | 9 entries | `3 / 6 / 12 / 16` | **`0`** | Throttle Valve Actuator (`P0638`) & shared 5V Line 2 (`P0651` + `0x0CCB51..0x0CCB66`) limp-mode cuts disabled (`org.bin` parity). |
 | **TVA Limp Inhibitions** | `0x0CCB92 .. 0x0CCBB5` | 36 B | `Fid_...` | **`0`** | Torque/turbo lock on TVA error removed. |
 
 - **Factory DPF Status (`original_suzuki_fabrika.bin`):** All 34 `PFlt` DTC paths (`DFP 165..198`) and `PFltCD` differential pressure / temperature sensor curves are already factory-disabled in the base OEM software. Pre-turbo EGT sensor (`P242A`/`P242B`) remains active.
@@ -108,7 +111,8 @@ Calibrated with soft low-RPM delivery to protect `F9Q` conrod bearings and dual-
 
 ### 5.3. Gearbox Master Torque Cap (`0x0D7820`) & Gear Limiters (`0x0D7822 .. 0x0D7996`)
 - **Addresses:** `0x0D7820` (`Gearbx_trqInMax_C` master/default gearbox torque cap), `0x0D7822` (1st), `0x0D7860` (2nd), `0x0D789E` (3rd), `0x0D78DC` (4th), `0x0D791A` (5th), `0x0D7958` (unused 6th slot), `0x0D7996` (Reverse).
-- **Calibration (Stage 1+):** Raised `0x0D7820` (`Gearbx_trqInMax_C`) from stock `335 Nm` (`3350`) to **`385 Nm` (`3850`)** (`360 Nm` on Stage 1) so full torque is available even if vehicle speed / `v/n` gear detection defaults to `0`. 1st & Reverse set to **`315 Nm`**, gears 2–5 set to **`385 Nm`**.
+- **Calibration (Stage 1+):** Raised `0x0D7820` (`Gearbx_trqInMax_C`) from stock `335 Nm` (`3350`) to **`385 Nm` (`3850`)** (`360 Nm` on Stage 1) so full torque is available even if vehicle speed / `v/n` gear detection defaults to `0`. 1st gear (`0x0D7842`) set to **`365 Nm`** (`350 Nm` on Stage 1), Reverse set to **`315 Nm`**, and gears 2–5 set to **`385 Nm`**.
+- **Clutchless (`DebriyajSensorsuz`) Calibration (`0x0CA490..0x0CA4A7`):** Dedicated clutchless variants disable `ConvCD` gearshift plausibility (`ConvCD_DebPlaDef_C = 0xFFFF`, `ConvCD_vNoGearShftDet_C = 32767`) and floating hardware pin lockout (`ConvCD_swtSigVal_C = 1`, `ConvCD_stDflVal_C = 0`, `ConvCD_stOpn_C = 0`), preventing `ConvCD_stClth = 1` failsafe lockouts on vehicles without a clutch pedal switch. All tuned variants also disable the `0.10 s` brake–accelerator plausibility cut (`AccPed_swtPlausCheckReqd_C = 0` at `0x0C11F1`).
 
 ### 5.4. Inner Torque Limiter (`0x0D40F0`) & Torque-to-IQ Conversion (`NM2IQ` — `0x0D628A`, `16x16`)
 - **Inner Engine Torque Limiter (`EngPrt_trqNLim_CUR`, `0x0D40F0`, `25x1`):** Raised from stock `400.0 Nm` (`4000`) to **`440.0 Nm` (`4400`)** on Stage 1+ (`415.0 Nm` on Stage 1) across `40–4500 RPM` so `375 Nm` outer torque + `26–50 Nm` friction torque (`EngM_trqFrc_MAP` at `0x0D3710`) is never clipped.
@@ -150,7 +154,7 @@ Synchronized across 3 maps with a sharp `5 RPM` cut (`4300 -> 4305 RPM`):
 All tuned binaries were audited byte-for-byte against `original_suzuki_fabrika.bin`:
 1. **N75 Min Duty Lock Fixed:** Restored `0x0EFAD4..0x0EFAF3`, `0x0EFFD4`, `0x0F06FE` from `6144` (`75%`) to factory `410` (`5%`) and `0x0F0712` to factory `414`.
 2. **Curve 4 Overwrite & Deviation Bounds Fixed:** Restored `0x0F06D8..0x0F06DD` (`1490, 1500, 1800`); set `PCR_pDvtMax/Min` to `±650 mbar` and deviation curves floor to `650 / 750 mbar`.
-3. **`P0651` 5V Ref B Restored:** Re-enabled `0x0CB740..0x0CB741` (`0x10 0x10`) for sensor diagnostic safety.
+3. **`P0651` Shared 5V Line 2 & Brake–Gas Cut Eliminated:** Matched `org.bin` by disabling `P0651` (`0x0CB73E..0x0CB741`) and zeroing its `DSM_InhDfp` turbo/limp inhibitions (`0x0CCB51..0x0CCB66`), disabled the `0.10 s` hair-trigger brake–accelerator cut (`0x0C11F1 = 0`), and added dedicated `DebriyajSensorsuz` (`Clutchless`) binaries (`0x0CA490..0x0CA4A7`).
 4. **Missing `BPACD` (`P0033`/`P0034`) Turbo-Cut Inhibitions Zeroed:** Cleared `0x0CC6BC..0x0CC6C1`, `0x0CC6CA..0x0CC6D0`, `0x0CC6DB..0x0CC6E0` across all tuned files.
 5. **Stage 1 Boost Limiters Fixed:** Raised `0x0EC6E0` and `0x0EC7A8` from `2500` to `2600 mbar` in `Stage1_Popcorn`.
 6. **Master Gearbox Cap (`0x0D7820`) Fixed & Speed-Based Launch Control Separated:** Road testing confirmed that when the ECU receives `0 km/h` (`VSSCD_vDfl_C = 0` at `0x0F6194`, e.g., when vehicle speed / Cruise Control signal is absent), speed-based `0–5 km/h` Launch Control maps (`0x0D3D32`, `0x0D3E1E`, `0x0D3F1E`) stay active while driving and `Gearbx` falls back to `0x0D7820` (`Gearbx_trqInMax_C`). Launch Control is therefore provided only in dedicated `LaunchControl` variants (for vehicles with a working VSS speed signal), and `0x0D7820` was raised from `335 Nm` to `385 Nm` (`360 Nm` on Stage 1).
