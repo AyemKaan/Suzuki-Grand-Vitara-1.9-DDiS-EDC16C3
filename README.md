@@ -49,17 +49,17 @@ Calibrated, road-tested, and byte-verified **Stage 1 / Stage 1+ / 4300 RPM Popco
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **`original_suzuki_fabrika.bin`** | 129 HP / 300 Nm | 800 RPM (Stock) | 4800 RPM (Stock) | `0xA6A826E2` | Untouched factory reference (factory DPF-off calibration) |
 | **`org.bin`** | 129 HP / 300 Nm | 800 RPM (Stock) | 4800 RPM (Stock) | `0xB32F5EFA` | Earlier stock OBD read |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | 4800 RPM (Stock) | `0x84682480` | **With Clutch Sensor** — Stage 1+, EGR/TVA OFF, N75/VNT Protected |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **800 / A/C ON: 950 RPM** | 4800 RPM (Stock) | `0x833C2354` | **With Clutch Sensor** — Raises idle to 950 RPM when A/C is ON |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **4300 RPM Hardcut** | `0xA570403C` | **With Clutch Sensor** — Stage 1+ with 4300→4305 RPM Popcorn hardcut |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **800 / A/C ON: 950 RPM** | **4300 RPM Hardcut** | `0xA4443F10` | **With Clutch Sensor** — Stage 1+ + 4300 RPM Popcorn + A/C-ON 950 RPM idle |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | 4800 RPM (Stock) | `0x1EB5B420` | **Clutchless (`ConvCD` OFF)** — For cars with missing/removed clutch switch |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **4300 RPM Hardcut** | `0x3FBDCFDC` | **Clutchless (`ConvCD` OFF)** — Stage 1+ + 4300 RPM Popcorn (no clutch switch) |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **800 / A/C ON: 950 RPM** | **4300 RPM Hardcut** | `0x3E91CEB0` | **Clutchless (`ConvCD` OFF)** — Stage 1+ + 4300 RPM Popcorn + A/C 950 RPM (no clutch switch) |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **2750 Launch + 4300 Pop** | `0x0204C4B6` | Stage 1+ with Speed-Based 2750 RPM Launch (`0–5 km/h`) + 4300 RPM Popcorn *(requires working VSS signal)* |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **800 / A/C ON: 950 RPM** | **2750 Launch + 4300 Pop** | `0x00D8C38A` | Stage 1+ with 2750 RPM Launch (`0–5 km/h`) + 4300 RPM Popcorn + A/C 950 RPM *(requires working VSS signal)* |
-| **`Suzuki_Grand_Vitara_Stage1_Popcorn_EGR_N75_OK.bin`** | ~158 HP / 355 Nm | 800 RPM (Stock) | **4300 RPM Hardcut** | `0xBF7D4492` | Mild Stage 1 with 4300 RPM Popcorn hardcut |
-
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | 4800 RPM (Stock) | `0xC2FA9374` | **With Clutch Sensor** — Stage 1+, EGR/TVA OFF, N75/VNT Protected |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **800 / A/C ON: 950 RPM** | 4800 RPM (Stock) | `0xC1CE9248` | **With Clutch Sensor** — Raises idle to 950 RPM when A/C is ON |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **4300 RPM Hardcut** | `0xE402AF30` | **With Clutch Sensor** — Stage 1+ with 4300→4305 RPM Popcorn hardcut |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **800 / A/C ON: 950 RPM** | **4300 RPM Hardcut** | `0xE2D6AE04` | **With Clutch Sensor** — Stage 1+ + 4300 RPM Popcorn + A/C-ON 950 RPM idle |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | 4800 RPM (Stock) | `0xF2DE4EBA` | **Clutchless (`ConvCD` & Pin 3 OFF)** — For cars with no clutch pedal switch |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Klima950_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **800 / A/C ON: 950 RPM** | 4800 RPM (Stock) | `0xF1B24D8E` | **Clutchless (`ConvCD` & Pin 3 OFF)** — Stage 1+ + A/C 950 RPM (no clutch switch) |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **4300 RPM Hardcut** | `0x13E66A76` | **Clutchless (`ConvCD` & Pin 3 OFF)** — Stage 1+ + 4300 RPM Popcorn (no clutch switch) |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **800 / A/C ON: 950 RPM** | **4300 RPM Hardcut** | `0x12BA694A` | **Clutchless (`ConvCD` & Pin 3 OFF)** — Stage 1+ + 4300 RPM Popcorn + A/C 950 RPM (no clutch switch) |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **2750 Launch + 4300 Pop** | `0x409733AA` | Stage 1+ with Speed-Based 2750 RPM Launch (`0–5 km/h`) + 4300 RPM Popcorn *(requires working VSS signal)* |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **800 / A/C ON: 950 RPM** | **2750 Launch + 4300 Pop** | `0x3F6B327E` | Stage 1+ with 2750 RPM Launch (`0–5 km/h`) + 4300 RPM Popcorn + A/C 950 RPM *(requires working VSS signal)* |
+| **`Suzuki_Grand_Vitara_Stage1_Popcorn_EGR_N75_OK.bin`** | ~158 HP / 355 Nm | 800 RPM (Stock) | **4300 RPM Hardcut** | `0xFE0FB386` | Mild Stage 1 with 4300 RPM Popcorn hardcut |
 ---
 
 ## Key Calibration Highlights
@@ -70,12 +70,12 @@ Calibrated, road-tested, and byte-verified **Stage 1 / Stage 1+ / 4300 RPM Popco
   - Boost deviation (`P0243`) and N75 circuit (`P0033`/`P0034` — `BPACD`) DTC fault classes and `DSM_InhDfp` turbo-cut inhibitions (`0x0CC6BC..0x0CC6E0`, `0x0CC9C2..0x0CC9D8`) disabled (`0x00`) to prevent nuisance turbo limp-mode while widening deviation bounds (`PCR_pDvtMax/Min`) to `±650 mbar` / `750 mbar`.
 - **Complete EGR & TVA (`P0638`) Delete:**
   - All 4 EGR hysteresis curves (`0x0C6F18`, `0x0C7008`, `0x0C7084`, `0x0C70BE`) zeroed; open-loop EGR maps (`0x0C69B2`, `0x0C6BF6`) set to `8192` (`0%` duty).
-  - EGR, TVA (`P0638`), and shared 5V Line 2 (`P0651` — `0x0CB73E`, `0x0CCB51..0x0CCB66`) limp-mode turbo/power cuts zeroed (`0x00`), and hair-trigger `0.10 s` brake–accelerator cut (`0x0C11F1`) disabled.
+  - EGR, TVA (`P0638`), shared 5V Line 2 (`P0651` — `0x0CB740`, `0x0CCB51..0x0CCB66`), A/C circuit (`P0645`/`P0530` — `0x0CB3F0..0x0CB3FF`, `0x0CC5EC..0x0CC5F9`), and VSS speed plausibility (`P0500` — `0x0CB780..0x0CB787`, `0x0CCBCF..0x0CCBFA`) limp-mode turbo/torque cuts zeroed (`0x00`), plus hair-trigger `0.10 s` brake–accelerator cut (`0x0C11F1 = 0`) disabled.
 - **Engine-Safe Stage 1+ Calibration (~168 HP / 375 Nm) — With Clutch Sensor & Clutchless Variants:**
   - Soft low-RPM ramp (`1000–1500 RPM`) to protect `F9Q` conrod bearings and dual-mass flywheel; `375 Nm` peak from `2000–2250 RPM`, crisp mid-throttle Driver Wish (`0x0C11F8`), and low-RPM VNT pre-control spool enhancement (`0x0EFDD6`, `0x0EFECA`, `0x0F00CA` at `1000–2250 RPM`).
   - Inner engine torque limiter (`EngPrt_trqNLim_CUR` at `0x0D40F0`) raised from `400 Nm` to `440 Nm` (`415 Nm` on Stage 1), overheat quantity caps (`0x0D4158`, `0x0D42A0`) raised to `75.0 mm³/str`, and `NM2IQ` (`FMTC_trq2qBas_MAP` at `0x0D628A`) inner-torque axis extended up to `410 Nm` (`395 Nm` on Stage 1) for linear, unclipped fuel delivery.
   - Gearbox master input torque limit (`Gearbx_trqInMax_C` at `0x0D7820`) raised from stock `335 Nm` to `385 Nm` (`360 Nm` on Stage 1), with 1st gear (`0x0D7842`) at `365 Nm` (`350 Nm` on Stage 1) and gears 2–5 at `385 Nm`.
-  - Dedicated **`DebriyajSensorsuz` (`Clutchless`)** variants disable `ConvCD` plausibility/pin lockout (`0x0CA490..0x0CA4A7`) and keep N75 boost active down to `1.0 mm³/str` (`0x0F0672`, `0x0F06C6`) for vehicles without a clutch pedal switch.
+  - Dedicated **`DebriyajSensorsuz` (`Clutchless`)** variants disconnect hardware clutch Pin 3 (`ConvCD_numDioIn_C = 0` at `0x0C1193`), lock positive debounce (`ConvCD_tiDebPos_C = 0xFFFF` at `0x0CA496`), disable all gearshift plausibility & `P0830` inhibitions (`0x0CA490..0x0CA4A7`, `0x0CB4A0..0x0CB4A3`, `0x0CC742..0x0CC747`), and keep N75 boost active down to `1.0 mm³/str` (`0x0F0672`, `0x0F06C6`).
   - Peak boost raised conservatively from `1.51 bar` to `1.55 bar` (`2550 mbar`) mid-range, tapering to `1.38 bar` at `4000+ RPM` to protect the Garrett `GT1749V` shaft, with unclipped low-RPM spool limiters (`0x0ED2AA`, `0x0EC326..0x0EC522`, `SVBL = 2700 mbar`).
   - Factory `1600 bar` peak rail pressure ceiling is **never exceeded**; clean smoke-free `1.10 Lambda` (`15.95:1 AFR`) and `+1.0°..+1.4°` full-load SOI advance.
 - **4300 RPM Popcorn Hardcut (`Popcorn` variants):**
