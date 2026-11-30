@@ -6,7 +6,7 @@
 [![Stage 1+](https://img.shields.io/badge/Stage_1+-168_HP_%2F_375_Nm-22c55e?style=for-the-badge)](https://github.com/AyemKaan/Suzuki-Grand-Vitara-1.9-DDiS-EDC16C3/releases)
 [![Checksum](https://img.shields.io/badge/Checksum-0xD01FE500_Verified-10b981?style=for-the-badge)](./TECHNICAL_REPORT.md)
 
-Calibrated, road-tested, and byte-verified **Stage 1 / Stage 1+ / 4300 RPM Popcorn Hardcut / A/C 950 RPM Idle / EGR & TVA OFF / N75 Fix** ECU software package and hex map address reference for the **Suzuki Grand Vitara 1.9 DDiS** (`F9Q-B264` 1.9 dCi engine, 5-speed manual, factory 129 HP / 300 Nm).
+Calibrated, road-tested, and byte-verified **Stage 1 / Stage 1+ / 4300 RPM Popcorn Hardcut / Clutchless (`ConvCD` OFF) / EGR & TVA OFF / N75 Fix** ECU software package and hex map address reference for the **Suzuki Grand Vitara 1.9 DDiS** (`F9Q-B264` 1.9 dCi engine, 5-speed manual, factory 129 HP / 300 Nm).
 
 > **Quick Download:** You can download individual `.bin` files and the Dyno PDF directly from the **[Releases (v1.0.0)](https://github.com/AyemKaan/Suzuki-Grand-Vitara-1.9-DDiS-EDC16C3/releases)** page.
 
@@ -49,16 +49,11 @@ Calibrated, road-tested, and byte-verified **Stage 1 / Stage 1+ / 4300 RPM Popco
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **`original_suzuki_fabrika.bin`** | 129 HP / 300 Nm | 800 RPM (Stock) | 4800 RPM (Stock) | `0xA6A826E2` | Untouched factory reference (factory DPF-off calibration) |
 | **`org.bin`** | 129 HP / 300 Nm | 800 RPM (Stock) | 4800 RPM (Stock) | `0xB32F5EFA` | Earlier stock OBD read |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | 4800 RPM (Stock) | `0xF6CF1382` | **With Clutch Sensor** — Stage 1+, EGR/TVA OFF, N75/VNT Protected |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **950 RPM (`0x0C1828`)** | 4800 RPM (Stock) | `0xF5A31256` | **With Clutch Sensor** — 950 RPM raised idle variant |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | 4800 RPM (Stock) | `0x26B2CEC5` | **Clutchless (`ConvCD` OFF)** — Stage 1+ Plain, OEM A/C active, no clutch switch required |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **4300 RPM Hardcut** | `0x47BAEA81` | **Clutchless (`ConvCD` OFF)** — Stage 1+ + 4300 RPM Popcorn, OEM A/C active, no clutch switch |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | 4800 RPM (Stock) | `0xF6CF1382` | **With Clutch Sensor** — Stage 1+ Plain, EGR/TVA OFF, N75/VNT Protected |
 | **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **4300 RPM Hardcut** | `0x17D72F3E` | **With Clutch Sensor** — Stage 1+ with 4300→4305 RPM Popcorn hardcut |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **950 RPM (`0x0C1828`)** | **4300 RPM Hardcut** | `0x16AB2E12` | **With Clutch Sensor** — Stage 1+ + 4300 RPM Popcorn + 950 RPM idle |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | 4800 RPM (Stock) | `0x26B2CEC5` | **Clutchless (`ConvCD` OFF)** — Stock 800 RPM idle + working OEM A/C, no clutch switch |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Klima950_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **950 RPM (`0x0C1828`)** | 4800 RPM (Stock) | `0x2586CD99` | **Clutchless (`ConvCD` OFF)** — Stage 1+ + 950 RPM idle, no clutch switch |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **4300 RPM Hardcut** | `0x47BAEA81` | **Clutchless (`ConvCD` OFF)** — Stage 1+ + 4300 RPM Popcorn, stock 800 RPM idle + OEM A/C |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **950 RPM (`0x0C1828`)** | **4300 RPM Hardcut** | `0x468EE955` | **Clutchless (`ConvCD` OFF)** — Stage 1+ + 4300 RPM Popcorn + 950 RPM idle |
 | **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **2750 Launch + 4300 Pop** | `0x746BB3B8` | Stage 1+ with Speed-Based 2750 RPM Launch (`0–5 km/h`) + 4300 RPM Popcorn *(requires working VSS signal)* |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **950 RPM (`0x0C1828`)** | **2750 Launch + 4300 Pop** | `0x733FB28C` | Stage 1+ with 2750 RPM Launch (`0–5 km/h`) + 4300 RPM Popcorn + 950 RPM idle *(requires working VSS signal)* |
 | **`Suzuki_Grand_Vitara_Stage1_Popcorn_EGR_N75_OK.bin`** | ~158 HP / 355 Nm | 800 RPM (Stock) | **4300 RPM Hardcut** | `0x31E43394` | Mild Stage 1 with 4300 RPM Popcorn hardcut |
 ---
 
@@ -80,8 +75,6 @@ Calibrated, road-tested, and byte-verified **Stage 1 / Stage 1+ / 4300 RPM Popco
   - Factory `1600 bar` peak rail pressure ceiling is **never exceeded**; clean smoke-free `1.10 Lambda` (`15.95:1 AFR`) and `+1.0°..+1.4°` full-load SOI advance.
 - **4300 RPM Popcorn Hardcut (`Popcorn` variants):**
   - Synchronized `4300 -> 4305 RPM` (`5 RPM` step) zero-torque fuel cut across Torque Limiters `0x0D3358`, `0x0D403C`, and Driver Wish `0x0C11F8`.
-- **A/C-ON 950 RPM Idle (`Klima950` variants):**
-  - Only `ACCtl_nMin_CUR` (`0x0C1828..0x0C182F`) is raised from `800` to `950 RPM`. When A/C is OFF, idle stays at factory `800 RPM`. Undershoot compressor shutoff (`0x0C17A2`) remains factory `[780, 750] RPM` for uninterrupted cooling at idle.
 
 ---
 

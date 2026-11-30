@@ -1,6 +1,6 @@
 # Suzuki Grand Vitara 1.9 DDiS (F9Q / Bosch EDC16C3-10.25) — Full ECU Analysis, Map Addresses & Calibration Report
 
-This document provides the complete technical analysis, hex map addresses, N75/VNT and EGR/TVA root-cause fixes, and verified calibration details for the **Suzuki Grand Vitara 1.9 DDiS (`F9Q` engine, 129 HP / 300 Nm stock, SW `1037382039P500_V50`, HW `8200638060`, Bosch `EDC16C3-10.25`)** tuning package (`Stage 1`, `Stage 1+`, `A/C 950 RPM`, and `4300 RPM Popcorn`).
+This document provides the complete technical analysis, hex map addresses, N75/VNT and EGR/TVA root-cause fixes, and verified calibration details for the **Suzuki Grand Vitara 1.9 DDiS (`F9Q` engine, 129 HP / 300 Nm stock, SW `1037382039P500_V50`, HW `8200638060`, Bosch `EDC16C3-10.25`)** tuning package (`Stage 1`, `Stage 1+`, `Clutchless`, and `4300 RPM Popcorn`).
 
 ---
 
@@ -24,17 +24,12 @@ This document provides the complete technical analysis, hex map addresses, N75/V
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **`original_suzuki_fabrika.bin`** | 129 HP / 300 Nm | Stock (4800 RPM) | `0xA6A826E2` | `0xD01FE500` | Untouched factory reference binary (factory DPF-off calibration). |
 | **`org.bin`** | 129 HP / 300 Nm | Stock (4800 RPM) | `0xB32F5EFA` | `0xD01FE500` | Earlier stock OBD read. |
-| **`Suzuki_Grand_Vitara_Stage1_Popcorn_EGR_N75_OK.bin`** | ~158 HP / 355 Nm | **4300 RPM Popcorn** | `0x31E43394` | `0xD01FE500` | Mild **Stage 1 + 4300 RPM Hardcut Popcorn** (With Clutch Sensor). |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | Stock (4800 RPM) | `0x26B2CEC5` | `0xD01FE500` | **Stage 1+ Clutchless (`ConvCD` OFF)** — Stock 800 RPM idle + factory A/C, no clutch switch. |
+| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0x47BAEA81` | `0xD01FE500` | **Stage 1+ + 4300 RPM Popcorn Clutchless (`ConvCD` OFF)** — Stock 800 RPM idle + factory A/C. |
 | **`Suzuki_Grand_Vitara_Stage1_PLUS_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | Stock (4800 RPM) | `0xF6CF1382` | `0xD01FE500` | **Stage 1+ (With Clutch Sensor)** + Full EGR & TVA OFF + N75 Active & Protected. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | Stock (4800 RPM) | `0xF5A31256` | `0xD01FE500` | **Stage 1+ + 950 RPM Idle (`0x0C1828`)** (With Clutch Sensor). |
 | **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0x17D72F3E` | `0xD01FE500` | **Stage 1+ + 4300 RPM Hardcut Popcorn** (With Clutch Sensor). |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0x16AB2E12` | `0xD01FE500` | **Stage 1+ + 4300 RPM Popcorn + 950 RPM Idle** (With Clutch Sensor). |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | Stock (4800 RPM) | `0x26B2CEC5` | `0xD01FE500` | **Stage 1+ Clutchless (`ConvCD` OFF)** — Stock 800 RPM idle + OEM A/C, no clutch switch. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Klima950_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | Stock (4800 RPM) | `0x2586CD99` | `0xD01FE500` | **Stage 1+ + 950 RPM Idle Clutchless (`ConvCD` OFF)** — No clutch switch required. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0x47BAEA81` | `0xD01FE500` | **Stage 1+ + 4300 RPM Popcorn Clutchless (`ConvCD` OFF)** — Stock 800 RPM idle + OEM A/C. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_Klima950_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **4300 RPM Popcorn** | `0x468EE955` | `0xD01FE500` | **Stage 1+ + 4300 RPM Popcorn + 950 RPM Idle Clutchless (`ConvCD` OFF)**. |
 | **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **2750 Launch (`0–5 km/h`) + 4300 Popcorn** | `0x746BB3B8` | `0xD01FE500` | **Stage 1+ + Speed-Based 2750 RPM Launch Control + 4300 RPM Popcorn** *(requires working VSS)*. |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_Klima950_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | **2750 Launch (`0–5 km/h`) + 4300 Popcorn** | `0x733FB28C` | `0xD01FE500` | **Stage 1+ + Speed-Based 2750 RPM Launch + 4300 RPM Popcorn + 950 RPM Idle** *(requires working VSS)*. |
+| **`Suzuki_Grand_Vitara_Stage1_Popcorn_EGR_N75_OK.bin`** | ~158 HP / 355 Nm | **4300 RPM Popcorn** | `0x31E43394` | `0xD01FE500` | Mild **Stage 1 + 4300 RPM Hardcut Popcorn** (With Clutch Sensor). |
 ---
 
 ## 3. N75 Turbo Solenoid Root-Cause Analysis & Fixes
@@ -134,7 +129,7 @@ Calibrated with soft low-RPM delivery to protect `F9Q` conrod bearings and dual-
 
 ---
 
-## 6. 4300 RPM Popcorn Hardcut & A/C-ON 950 RPM Idle
+## 6. 4300 RPM Popcorn Hardcut & Factory A/C Architecture
 
 ### 6.1. 4300 RPM Popcorn Hardcut (`Popcorn` Variants)
 Synchronized across 3 maps with a sharp `5 RPM` cut (`4300 -> 4305 RPM`):
@@ -142,10 +137,8 @@ Synchronized across 3 maps with a sharp `5 RPM` cut (`4300 -> 4305 RPM`):
 2. **Torque Limiter 2 (`0x0D403C`):** `4300 RPM` = Full Torque (`285 Nm`), `4305 RPM` = `0 Nm`.
 3. **Driver Wish (`0x0C11F8`):** Final two RPM rows (`0x0C120E`, `0x0C1210`) set to `4300 RPM` and `4305 RPM`, with all `4305 RPM` pedal columns zeroed (`0`).
 
-### 6.2. A/C-ON 950 RPM Idle (`Klima950` Variants)
-- The Suzuki Grand Vitara 1.9 DDiS A/C main switch (`ACCD_numDioInMnSwt_C = Pin 4`, `0x0C119C`), refrigerant pressure sensor (`ACCD_numAdc_C = Pin 23`, `0x0C117C`), and compressor clutch relay (`ACCD_numDioOut_C = Pin 3`, `0x0C1100`) are directly wired to the Bosch EDC16C3 ECU.
-- Only **`ACCtl_nMin_CUR` (`0x0C1828..0x0C182F`)** is changed from factory `[800, 800, 800, 800]` to **`[950, 950, 950, 950] RPM`**.
-- When A/C is OFF, engine idle remains factory **`800 RPM`**. The compressor undershoot shutoff (`0x0C17A2`) remains factory **`[780, 750] RPM`**, ensuring uninterrupted cooling at idle.
+### 6.2. Factory A/C Architecture (`ACCD` & `ACCtl`)
+- A/C main switch (`0x0C119C = Pin 4`), refrigerant pressure sensor (`0x0C117E = Pin 23`, `ACCD_stSensIDWord_C = 0x0003` at `0x0C1192`), compressor relay (`0x0C1101 = Pin 3`), and factory `950 RPM` A/C idle compensation (`0x0C1796`) remain **100% factory stock** across all tuned binaries.
 
 ---
 
