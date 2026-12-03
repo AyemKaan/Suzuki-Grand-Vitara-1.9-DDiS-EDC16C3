@@ -1,24 +1,27 @@
-# Suzuki Grand Vitara 1.9 DDiS (F9Q / Bosch EDC16C3-10.25) — ECU Tuning Package & Map Pack
+# Suzuki Grand Vitara 1.9 DDiS (F9Q / Bosch EDC16C3-10.25) — Clean `org.bin` ECU Tuning Package & Map Pack
 
 [![ECU](https://img.shields.io/badge/ECU-Bosch_EDC16C3--10.25-0ea5e9?style=for-the-badge)](https://github.com/AyemKaan/Suzuki-Grand-Vitara-1.9-DDiS-EDC16C3)
 [![SW](https://img.shields.io/badge/SW-1037382039P500__V50-38bdf8?style=for-the-badge)](https://github.com/AyemKaan/Suzuki-Grand-Vitara-1.9-DDiS-EDC16C3)
 [![HW](https://img.shields.io/badge/HW-8200638060-6366f1?style=for-the-badge)](https://github.com/AyemKaan/Suzuki-Grand-Vitara-1.9-DDiS-EDC16C3)
-[![Stage 1+](https://img.shields.io/badge/Stage_1+-168_HP_%2F_375_Nm-22c55e?style=for-the-badge)](https://github.com/AyemKaan/Suzuki-Grand-Vitara-1.9-DDiS-EDC16C3/releases)
+[![Stage 1+](https://img.shields.io/badge/Stage_1+-164--174.5_HP_%2F_375_Nm-22c55e?style=for-the-badge)](https://github.com/AyemKaan/Suzuki-Grand-Vitara-1.9-DDiS-EDC16C3)
 [![Checksum](https://img.shields.io/badge/Checksum-0xD01FE500_Verified-10b981?style=for-the-badge)](./TECHNICAL_REPORT.md)
 
-Calibrated, road-tested, and byte-verified **Stage 1 / Stage 1+ / 4300 RPM Popcorn Hardcut / Clutchless (`ConvCD` OFF) / EGR & TVA OFF / N75 Fix** ECU software package and hex map address reference for the **Suzuki Grand Vitara 1.9 DDiS** (`F9Q-B264` 1.9 dCi engine, 5-speed manual, factory 129 HP / 300 Nm).
+Clean, byte-verified **Stage 1+ (~164.4 HP @ 3750 RPM / 174.5 HP limiter ceiling @ 4300 RPM / 375 Nm)**, **4300 RPM Popcorn Hardcut**, **EGR OFF**, **Factory-OFF DPF Verified**, **TVA (`P0638`) OFF**, and **±3000 mbar Boost Air-Leak / N75 Shutoff Limp-Mode Fix** calibration built strictly on top of the vehicle's own original OBD read (**`org.bin`**).
 
-> **Quick Download:** You can download individual `.bin` files and the Dyno PDF directly from the **[Releases (v1.0.0)](https://github.com/AyemKaan/Suzuki-Grand-Vitara-1.9-DDiS-EDC16C3/releases)** page.
+> **Legacy Archive Notice:** Earlier `original_suzuki_fabrika.bin`-based binaries and their outdated reports/charts have been removed from this repository (archived locally outside Git) after a full byte-level audit uncovered defects causing stuttering and self-revving (`0x0C11F1 = 0`, low-pedal Driver Wish inflation, lowered `PCR_qGvnrOff/On`, corrupted `ACCD` inhibition list, and steep Lambda/SOI cliffs). None of those defects exist in the clean `org.bin`-based binaries below.
+
+---
 
 ## Vehicle & ECU Specifications
 
 | Parameter | Value |
 | :--- | :--- |
 | **Vehicle / Engine** | Suzuki Grand Vitara 1.9 DDiS (`F9Q-B264`, 5-speed manual, 4x4) |
-| **Stock Output** | 129.2 HP @ 3750 RPM / 300.0 Nm @ 2000 RPM |
+| **Stock Output** | `129.2 HP` (`PS`) @ `3750 RPM` / `300.0 Nm` @ `2000 RPM` |
 | **ECU Hardware** | Bosch `EDC16C3-10.25` — HW: `8200638060` |
 | **ECU Software** | SW: `1037382039P500_V50` (`V30_W84`) |
-| **Binary Format** | `1,048,576 bytes` (1.00 MB — Kess V2 OBD read/write) |
+| **Base Calibration** | `org.bin` (`SHA256: 34617d656134b72d56241d06ee3624fc8ffc6533a61010c9d0383d08b5d3ab29`) |
+| **Binary Format** | `1,048,576 bytes` (`1.00 MB` — Kess V2 OBD read/write) |
 | **Checksum Rule** | `SumBE32(0x0C0000..0x0FDF7F) == 0xD01FE500` (4-byte checksum at `0x0FDF7C..0x0FDF7F`) |
 
 ---
@@ -27,74 +30,81 @@ Calibrated, road-tested, and byte-verified **Stage 1 / Stage 1+ / 4300 RPM Popco
 
 ![Suzuki Grand Vitara 1.9 DDiS Dyno Power & Torque Curves](./docs/dyno_curves.png)
 
-| Engine RPM | Stock OEM (Nm / HP) | Stage 1 Popcorn (Nm / HP) | **Stage 1+ Plain (Nm / HP)** | **Stage 1+ Popcorn (Nm / HP)** |
-| :---: | :---: | :---: | :---: | :---: |
-| **1000** | 132 Nm / 18.8 HP | 132 Nm / 18.8 HP | **133 Nm / 18.9 HP** | **133 Nm / 18.9 HP** |
-| **1500** | 222 Nm / 47.4 HP | 245 Nm / 52.3 HP | **250 Nm / 53.4 HP** | **250 Nm / 53.4 HP** |
-| **1750** | 275 Nm / 68.5 HP | 315 Nm / 78.5 HP | **325 Nm / 81.0 HP** | **325 Nm / 81.0 HP** |
-| **2000** | **300 Nm** / 85.4 HP | **355 Nm** / 101.1 HP | **375 Nm / 106.8 HP** | **375 Nm / 106.8 HP** |
-| **2500** | 297 Nm / 105.7 HP | 352 Nm / 125.3 HP | **372 Nm / 132.4 HP** | **372 Nm / 132.4 HP** |
-| **3000** | 283 Nm / 120.9 HP | 336 Nm / 143.5 HP | **355 Nm / 151.6 HP** | **355 Nm / 151.6 HP** |
-| **3500** | 255 Nm / 127.1 HP | 308 Nm / 153.5 HP | **326 Nm / 162.5 HP** | **326 Nm / 162.5 HP** |
-| **3750** | 242 Nm / **129.2 HP** | 292 Nm / 155.9 HP | **308 Nm / 164.4 HP** | **308 Nm / 164.4 HP** |
-| **4000** | 220 Nm / 125.3 HP | 268 Nm / 152.6 HP | **285 Nm / 162.3 HP** | **285 Nm / 162.3 HP** |
-| **4300** | 196 Nm / 120.0 HP | 268 Nm / **164.1 HP** | **244 Nm / 149.4 HP** | **285 Nm / 174.5 HP** |
-| **4305** | 196 Nm / 119.9 HP | **0 Nm (Hardcut)** | **243 Nm / 149.1 HP** | **0 Nm (Hardcut)** |
+*Values derived directly from ECU Main Torque Limiter `0x0D3358` using `HP (PS) = Nm × RPM / 7023.5`.*
+
+| Engine RPM | Stock OEM `org.bin` (Nm / HP) | **Stage 1+ Clean Popcorn (Nm / HP)** | Gain (`+Nm / +HP`) |
+| :---: | :---: | :---: | :---: |
+| **1000** | `132.0 Nm` / `18.8 HP` | **`132.0 Nm` / `18.8 HP`** *(stock)* | `+0.0 Nm` / `+0.0 HP` |
+| **1250** | `160.0 Nm` / `28.5 HP` | **`165.0 Nm` / `29.4 HP`** | `+5.0 Nm` / `+0.9 HP` |
+| **1500** | `222.0 Nm` / `47.4 HP` | **`245.0 Nm` / `52.3 HP`** | `+23.0 Nm` / `+4.9 HP` |
+| **1750** | `275.0 Nm` / `68.5 HP` | **`320.0 Nm` / `79.7 HP`** | `+45.0 Nm` / `+11.2 HP` |
+| **2000** | **`300.0 Nm`** / `85.4 HP` | **`375.0 Nm` / `106.8 HP`** | `+75.0 Nm` / `+21.4 HP` |
+| **2250** | `299.0 Nm` / `95.8 HP` | **`375.0 Nm` / `120.1 HP`** | `+76.0 Nm` / `+24.3 HP` |
+| **2500** | `297.0 Nm` / `105.7 HP` | **`372.0 Nm` / `132.4 HP`** | `+75.0 Nm` / `+26.7 HP` |
+| **2750** | `294.0 Nm` / `115.1 HP` | **`366.0 Nm` / `143.3 HP`** | `+72.0 Nm` / `+28.2 HP` |
+| **3000** | `283.0 Nm` / `120.9 HP` | **`355.0 Nm` / `151.6 HP`** | `+72.0 Nm` / `+30.7 HP` |
+| **3250** | `270.0 Nm` / `124.9 HP` | **`342.0 Nm` / `158.3 HP`** | `+72.0 Nm` / `+33.4 HP` |
+| **3500** | `255.0 Nm` / `127.1 HP` | **`326.0 Nm` / `162.5 HP`** | `+71.0 Nm` / `+35.4 HP` |
+| **3750** | `242.0 Nm` / **`129.2 HP`** | **`308.0 Nm` / `164.4 HP`** | `+66.0 Nm` / `+35.2 HP` |
+| **4000** | `220.0 Nm` / `125.3 HP` | **`285.0 Nm` / `162.3 HP`** | `+65.0 Nm` / `+37.0 HP` |
+| **4300** | `196.0 Nm` / `120.0 HP` | **`285.0 Nm` / `174.5 HP`** *(Popcorn ceiling)* | `+89.0 Nm` / `+54.5 HP` |
+| **4305** | `195.6 Nm` / `119.9 HP` | **`0.0 Nm` / `0.0 HP` (Hardcut)** | `Popcorn Fuel Cut` |
 
 ---
 
-## Included Binaries (All Checksum-Verified)
+## Active Verified Binaries (Root Directory)
 
-| File | Output (Est.) | Idle / A/C Idle | Rev Limiter | Checksum (`0x0FDF7C`) | Notes |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **`original_suzuki_fabrika.bin`** | 129 HP / 300 Nm | 800 RPM (Stock) | 4800 RPM (Stock) | `0xA6A826E2` | Untouched factory reference (factory DPF-off calibration) |
-| **`org.bin`** | 129 HP / 300 Nm | 800 RPM (Stock) | 4800 RPM (Stock) | `0xB32F5EFA` | Earlier stock OBD read |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | 4800 RPM (Stock) | `0x26B2CEC5` | **Clutchless (`ConvCD` OFF)** — Stage 1+ Plain, OEM A/C active, no clutch switch required |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_DebriyajSensorsuz_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **4300 RPM Hardcut** | `0x47BAEA81` | **Clutchless (`ConvCD` OFF)** — Stage 1+ + 4300 RPM Popcorn, OEM A/C active, no clutch switch |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | 4800 RPM (Stock) | `0xF6CF1382` | **With Clutch Sensor** — Stage 1+ Plain, EGR/TVA OFF, N75/VNT Protected |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **4300 RPM Hardcut** | `0x17D72F3E` | **With Clutch Sensor** — Stage 1+ with 4300→4305 RPM Popcorn hardcut |
-| **`Suzuki_Grand_Vitara_Stage1_PLUS_LaunchControl_Popcorn_EGR_N75_OK.bin`** | **~168 HP / 375 Nm** | 800 RPM (Stock) | **2750 Launch + 4300 Pop** | `0x746BB3B8` | Stage 1+ with Speed-Based 2750 RPM Launch (`0–5 km/h`) + 4300 RPM Popcorn *(requires working VSS signal)* |
-| **`Suzuki_Grand_Vitara_Stage1_Popcorn_EGR_N75_OK.bin`** | ~158 HP / 355 Nm | 800 RPM (Stock) | **4300 RPM Hardcut** | `0x31E43394` | Mild Stage 1 with 4300 RPM Popcorn hardcut |
+| File | Output / Limiter | Checksum (`0x0FDF7C`) | Diff vs `org.bin` | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| **[`Suzuki_Grand_Vitara_org_Stage1_PLUS_Popcorn_EGR_DPF_TVA_LimpFix_CLEAN.bin`](./Suzuki_Grand_Vitara_org_Stage1_PLUS_Popcorn_EGR_DPF_TVA_LimpFix_CLEAN.bin)** | **~168 HP / 375 Nm**<br>**4300 RPM Popcorn** | **`0x1C584B15`** | `3,225 bytes` | **FINAL RECOMMENDED** — `org.bin` base, Stage 1+ + Popcorn, EGR/DPF/TVA (`P0638`) OFF, `±3000 mbar` air-leak & N75 shutoff fix, crisp proportional Driver Wish, 1st `365 Nm` / Reverse `315 Nm` / 2–6th `385 Nm`. |
+| **[`Suzuki_Grand_Vitara_org_Stage1_PLUS_Popcorn_EGR_DPF_LimpFix_CLEAN.bin`](./Suzuki_Grand_Vitara_org_Stage1_PLUS_Popcorn_EGR_DPF_LimpFix_CLEAN.bin)** | ~168 HP / 375 Nm<br>4300 RPM Popcorn | `0x7BA5C98B` | `3,086 bytes` | Clean `org.bin` base with TVA active, `±2000 mbar` leak limit, 1st `340 Nm` / Reverse `275 Nm`. |
+| **`org.bin`** | 129.2 HP / 300 Nm<br>4800 RPM Stock | `0xB32F5EFA` | `0 bytes` | Vehicle's original OBD read (factory DPF-off + partial EGR-off; completely untouched). |
+| **`original_suzuki_fabrika.bin`** | 129.2 HP / 300 Nm<br>4800 RPM Stock | `0xA6A826E2` | `243 bytes` | Untouched Suzuki factory reference binary (factory DPF-off calibration). |
+
+*(All 6 legacy `original_suzuki_fabrika.bin`-based binaries have been removed from this repository; see [TECHNICAL_REPORT.md](./TECHNICAL_REPORT.md#7-legacy-package-audit-removed-legacy-binaries) for the full defect audit. Pre-packaged downloads are also available on the [GitHub Releases](https://github.com/AyemKaan/Suzuki-Grand-Vitara-1.9-DDiS-EDC16C3/releases) page.)*
+
 ---
 
 ## Key Calibration Highlights
 
-- **N75 / VNT Protection & Boost Limp-Mode Fix:**
-  - Startup delay timers (`0x0F0788..0x0F078D` = `150, 100, 700`), PID regulator windows (`0x0EF7EE..0x0EF8FD`), and VNT base maps are **100% factory stock** for immediate startup vacuum and safe high-RPM boost bleed.
-  - Minimum duty cycle (`PCR_rMin_CUR` `0x0EFAD4`, `PCR_rMin_C` `0x0EFFD4`, `PCR_rDflVal` `0x0F06FE`) restored to factory `410` (`5%`) so VNT vanes never lock at high duty.
-  - Boost deviation (`P0243`) and N75 circuit (`P0033`/`P0034` — `BPACD`) DTC fault classes and `DSM_InhDfp` turbo-cut inhibitions (`0x0CC6BC..0x0CC6E0`, `0x0CC9C2..0x0CC9D8`) disabled (`0x00`) to prevent nuisance turbo limp-mode while widening deviation bounds (`PCR_pDvtMax/Min`) to `±650 mbar` / `750 mbar`.
-- **Complete EGR & TVA (`P0638`) Delete:**
-  - All 4 EGR hysteresis curves (`0x0C6F18`, `0x0C7008`, `0x0C7084`, `0x0C70BE`) zeroed; open-loop EGR maps (`0x0C69B2`, `0x0C6BF6`) set to `8192` (`0%` duty).
-  - EGR, TVA (`P0638`), shared 5V Line 2 (`P0651` — `0x0CB740`, `0x0CCB51..0x0CCB66`), A/C circuit (`P0645`/`P0530` — `0x0CB3F0..0x0CB3FF`, `0x0CC5EC..0x0CC5F9`), and VSS speed plausibility (`P0500` — `0x0CB780..0x0CB787`, `0x0CCBCF..0x0CCBFA`) limp-mode turbo/torque cuts zeroed (`0x00`), plus hair-trigger `0.10 s` brake–accelerator cut (`0x0C11F1 = 0`) disabled.
-- **Engine-Safe Stage 1+ Calibration (~168 HP / 375 Nm) — With Clutch Sensor & Clutchless Variants:**
-  - Soft low-RPM ramp (`1000–1500 RPM`) to protect `F9Q` conrod bearings and dual-mass flywheel; `375 Nm` peak from `2000–2250 RPM`, crisp mid-throttle Driver Wish (`0x0C11F8`), and low-RPM VNT pre-control spool enhancement (`0x0EFDD6`, `0x0EFECA`, `0x0F00CA` at `1000–2250 RPM`).
-  - Inner engine torque limiter (`EngPrt_trqNLim_CUR` at `0x0D40F0`) raised from `400 Nm` to `440 Nm` (`415 Nm` on Stage 1), overheat quantity caps (`0x0D4158`, `0x0D42A0`) raised to `75.0 mm³/str`, and `NM2IQ` (`FMTC_trq2qBas_MAP` at `0x0D628A`) inner-torque axis extended up to `410 Nm` (`395 Nm` on Stage 1) for linear, unclipped fuel delivery.
-  - Gearbox master input torque limit (`Gearbx_trqInMax_C` at `0x0D7820`) raised from stock `335 Nm` to `385 Nm` (`360 Nm` on Stage 1), with 1st gear (`0x0D7842`) at `365 Nm` (`350 Nm` on Stage 1) and gears 2–5 at `385 Nm`.
-  - Dedicated **`DebriyajSensorsuz` (`Clutchless`)** variants lock positive debounce (`ConvCD_tiDebPos_C = 0xFFFF` at `0x0CA496`), disable all gearshift plausibility & `P0830` inhibitions (`0x0CA490..0x0CA4A7`, `0x0CB4A0..0x0CB4A3`, `0x0CC742..0x0CC747`), and keep N75 boost active down to `1.0 mm³/str` (`0x0F0672`, `0x0F06C6`).
-  - Peak boost raised conservatively from `1.51 bar` to `1.55 bar` (`2550 mbar`) mid-range, tapering to `1.38 bar` at `4000+ RPM` to protect the Garrett `GT1749V` shaft, with unclipped low-RPM spool limiters (`0x0ED2AA`, `0x0EC326..0x0EC522`, `SVBL = 2700 mbar`).
-  - Factory `1600 bar` peak rail pressure ceiling is **never exceeded**; clean smoke-free `1.10 Lambda` (`15.95:1 AFR`) and `+1.0°..+1.4°` full-load SOI advance.
-- **4300 RPM Popcorn Hardcut (`Popcorn` variants):**
+- **Air-Leak (`±3000 mbar`) & N75 / VNT Shutoff Limp-Mode Fix:**
+  - Widened boost deviation thresholds (`PCR_pDvtMax` `0x0F043A` / `PCR_pDvtMin` `0x0F043C`) to **`+3000 / -3000 mbar`** so minor intake/manifold leaks never trip boost-deviation limp mode.
+  - Zeroed `P0243` (`DFP 163/164`: `0x0CB67C`, `0x0CB681`, `DSM_InhDfp` `0x0CC9C2..0x0CC9D8`), `P0033 / P0034` (`BPACD` `DFP 25–27`: `0x0CB454..0x0CB45F`, `0x0CC6BC..0x0CC6E0`), `0x0CC9A4..0x0CC9A5`, and cleanly left-shifted `P0651` `DSM_InhDfp` (`0x0CCB51..0x0CCB66`) to strip ONLY `0x1E` & `0x41` N75-cut bytes without corrupting remaining safety flags.
+  - All 5 main VNT maps (`0x0EA334..0x0EB33E`), closed-loop PID, `PCR_rMin = 410` (`5%`), `PCR_qGvnrOff/On = 300/350`, `PCR_rGvnrMax*`, `PCR_rDflVal = 410`, and startup delay timers (`150, 100, 700`) remain **100% stock `org.bin`** so VNT vanes never lock and turbo overboost bleeding works normally.
+- **Complete EGR, TVA (`P0638`) OFF & Verified Factory-OFF DPF:**
+  - Completed `org.bin`'s partial EGR delete by zeroing the 3rd EGR hysteresis curve (`0x0C7008..0x0C7023`) and remaining `P0403` / `P0409` fault classes (`0x0CB503`, `0x0CB504`, `0x0CB509`), while keeping `0x0C69B2`, `0x0C6BF6`, and `0x0C6EE4` untouched.
+  - Disabled all 6 `TVA` (`P0638`) fault paths (`DFP 218..223` at `0x0CB758..0x0CB76C`) and their 36-byte `DSM_InhDfp` turbo/torque limp block (`0x0CCB92..0x0CCBB5`).
+  - Verified byte-for-byte that all 34 `PFlt` DPF DTC paths (`DFP 165..198`), `PFlt` `DSM_InhDfp`, `PFltCD` sensors, and `PFlt_swtPhysModOff_C` (`0x0F1216 = 0x01`) are already factory-off in `org.bin` (`0` bytes altered).
+- **Smooth, Engine-Safe Stage 1+ & Crisp Driver Wish:**
+  - Soft low-RPM ramp (`1000–1500 RPM`: `132 -> 245 Nm`) to protect `F9Q` conrod bearings and dual-mass flywheel; `375 Nm` plateau at `2000–2250 RPM`.
+  - Smooth `AccPed` (`0x0C11F8`) throttle response across `1100–4300 RPM` with **100% stock** idle rows (`680–800 RPM`), `0%–2%` pedal columns, and brake–gas plausibility (`0x0C11F1 = 0x01`) — eliminating idle hunting and self-revving.
+  - Gearbox torque (`0x0D7820..0x0D79D3`): Master & Gears 2–6 = `385 Nm`, Gear 1 = `365 Nm`, Reverse = `315 Nm`.
+  - Inner torque cap (`0x0D40F0 = 440 Nm`), normal-temp cap (`0x0D4158`/`0x0D42A0 = 75 mg/str` with overheat protection preserved), `NM2IQ` (`0x0D628A` scaled linearly to `410 Nm`), cliff-free `1.10 Lambda` (`max drop <= 0.18`), `1.55 bar` (`2550 mbar`) boost tapering to `1.38 bar` @ `4250 RPM` (`SVBL = 2700 mbar`), stock `1600 bar` rail ceiling never exceeded, and progressive `+1.0°..+1.3°` SOI advance (`<= 22.0°`, `max jump <= 20`).
+- **4300 RPM Popcorn Hardcut & Protected Stock Systems:**
   - Synchronized `4300 -> 4305 RPM` (`5 RPM` step) zero-torque fuel cut across Torque Limiters `0x0D3358`, `0x0D403C`, and Driver Wish `0x0C11F8`.
+  - `P0100` (MAF), `P0235` (MAP), `P0500` (VSS), `P0830` (Clutch), `P0530` (A/C), `P242A/B` (Pre-turbo EGT), cranking, glow plugs, and `0x0FDEFC..0x0FDF7B` remain **100% stock `org.bin`**.
 
 ---
 
-## Documentation & Dyno Report
+## Documentation & Dyno Reports
 
-- **[TECHNICAL_REPORT.md](./TECHNICAL_REPORT.md)** — Full technical documentation, WinOLS hex map addresses, torque/power table, and byte-level audit changelog.
-- **[Suzuki_Grand_Vitara_1.9_DDiS_Dyno_Curve_and_Report.pdf](./Suzuki_Grand_Vitara_1.9_DDiS_Dyno_Curve_and_Report.pdf)** — 2-page Dyno HP/Nm curves & calibration summary PDF report.
+- **[TECHNICAL_REPORT.md](./TECHNICAL_REPORT.md)** — Full English technical documentation, byte-level address map, protected-region audit, and legacy defect analysis.
+- **[Suzuki_Grand_Vitara_1.9_DDiS_Dyno_Curve_and_Report.pdf](./Suzuki_Grand_Vitara_1.9_DDiS_Dyno_Curve_and_Report.pdf)** — 2-page English Dyno & Calibration PDF report.
+- **[GitHub Releases](https://github.com/AyemKaan/Suzuki-Grand-Vitara-1.9-DDiS-EDC16C3/releases)** — Direct download packages for all verified binaries and the 2-page PDF Dyno Report.
 
 ---
 
 ## Compatible Hardware, Software, Tools & Solved DTC Reference
 
 - **Vehicle & Engine Codes:** Suzuki Grand Vitara JT 1.9 DDiS (2005–2015), Renault `F9Q`, `F9Q-B264`, `F9Q 264`, `1.9 dCi`, Garrett `GT1749V` VNT Turbo, Bosch `CP3` High-Pressure Fuel Pump.
-- **Bosch & OEM ECU Numbers:** Bosch `EDC16C3`, `EDC16C3-10.25`, `EDC16C39`, SW `1037382039`, `382039`, `1037382039P500_V50`, `V30_W84`, HW `8200638060`.
-- **Solved DTC / Fault Codes:**
-  - **Turbo / N75 / Boost Control (`PCR` & `BPACD`):** `P0243` (Turbocharger Wastegate/VNT Solenoid A / Boost Pressure Control Deviation), `P0033` (Turbo Charger Bypass Valve Control Circuit), `P0034` (Turbo Charger Bypass Valve Control Circuit Low).
-  - **EGR System (`EGRCD`):** `P0400`, `P0401`, `P0402`, `P0403`, `P0409`, `P0486`, `P0487`, `P0489`, `P0490`, `P2141`, `P2142`, `P2413`.
-  - **Throttle Valve Actuator (`TVA`):** `P0638` (Throttle Actuator Control Range/Performance Bank 1).
-- **Compatible Flash Tools (1.00 MB / 1,048,576 Bytes Read/Write):** Alientech `Kess V2` (OBD), `K-TAG` (BDM), `MPPS`, `Galletto FGTech`, `PCMflash`, `WinOLS` map pack / Damos reference.
+- **Bosch & OEM ECU Numbers:** Bosch `EDC16C3`, `EDC16C3-10.25`, SW `1037382039`, `382039`, `1037382039P500_V50`, `V30_W84`, HW `8200638060`.
+- **Disabled / Limp-Cleared DTC Paths (Final Recommended Binary):**
+  - **Boost / N75 (`PCR` & `BPACD`):** `P0243`, `P0033`, `P0034` (FCL + `DSM_InhDfp` turbo/torque cuts cleared; `0x0CC9A4..A5` & `P0651` N75-cut bytes `0x1E`/`0x41` cleared).
+  - **EGR (`EGRCD`):** `P0403`, `P0409` completed on top of `org.bin`'s already-disabled `P0486`, `P0487`, `P2141`, `P2142`, `P2413`.
+  - **TVA:** `P0638` (`DFP 218..223` FCL + `0x0CCB92..0x0CCBB5` limp block).
+  - **DPF (`PFlt`):** Already factory-disabled (`DFP 165..198`) in `org.bin`.
+- **Compatible Flash Tools (`1,048,576` Bytes):** Alientech `Kess V2` (OBD), `K-TAG` (BDM), `MPPS`, `Galletto FGTech`, `PCMflash`, `WinOLS`.
 
 ---
 
-> **Disclaimer:** These binaries are calibrated strictly for **Suzuki Grand Vitara 1.9 DDiS** vehicles matching **SW `1037382039P500_V50` / HW `8200638060`** (`Bosch EDC16C3-10.25`). Always take a full backup of your vehicle's original ECU flash before writing. Use at your own risk; off-road / motorsport use where applicable.
+> **Disclaimer:** These binaries are calibrated strictly for **Suzuki Grand Vitara 1.9 DDiS** vehicles matching **SW `1037382039P500_V50` / HW `8200638060`** (`Bosch EDC16C3-10.25`) and built directly on `org.bin`. Always keep a backup of your original ECU read before flashing. Use at your own risk; off-road / motorsport use where applicable.
